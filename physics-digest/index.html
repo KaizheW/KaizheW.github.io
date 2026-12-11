@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理仿真与物理 AI · 探索简报</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1c1f23; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #0f6e6e; --accent-soft: #e3f2f1; --star: #d98b1a; --ph: linear-gradient(135deg, #d7dee6, #eef1f5);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { padding: 36px 24px 18px; max-width: 1440px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .3px; }
+  h2 { margin: 36px 0 14px; font-size: 19px; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .filters { position: sticky; top: 0; z-index: 5; background: rgba(246,247,249,.94); backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 24px; margin-top: 18px; }
+  .filters .inner { max-width: 1440px; margin: 0 auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .row:last-child { margin-bottom: 0; }
+  .row label { color: var(--muted); font-size: 13px; margin-right: 2px; min-width: 52px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 11px;
+    font-size: 13px; cursor: pointer; color: var(--ink); white-space: nowrap; }
+  .chip:hover { border-color: var(--accent); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip .n { opacity: .6; margin-left: 3px; font-size: 12px; }
+  select, input[type=search] { font: inherit; font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card); color: var(--ink); }
+  input[type=search] { min-width: 220px; }
+  .clear { font-size: 13px; margin-left: auto; cursor: pointer; }
+  main { max-width: 1440px; margin: 0 auto; padding: 0 24px 60px; }
+  .empty { color: var(--muted); font-size: 13.5px; margin: 22px 0 0; }
+  .grid { display: flex; gap: 18px; margin-top: 18px; align-items: flex-start; }
+  .col { flex: 1 1 0; min-width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    margin-bottom: 18px; }
+  .thumb { background: var(--ph); border-bottom: 1px solid var(--line); position: relative; }
+  .thumb a { position: relative; display: block; }
+  .credit { position: absolute; right: 0; bottom: 0; font-size: 11.5px; color: #fff; background: rgba(0,0,0,.5);
+    padding: 1px 8px; border-radius: 8px 0 0 0; }
+  .thumb a:hover .credit { text-decoration: underline; }
+  .thumb img { width: 100%; height: auto; max-height: 460px; object-fit: cover; display: block; }
+  .thumb:empty { display: none; }
+  .body { padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .title { font-size: 16.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+  .title:hover { color: var(--accent); text-decoration: none; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted); font-size: 13px; }
+  .badge { background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 1px 7px; font-size: 12.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+  .tag.ind { border-style: dashed; }
+  .rel { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+  .stars { color: var(--star); letter-spacing: 1px; white-space: nowrap; }
+  .rel .note { color: var(--muted); }
+  .fav { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 1px 9px; font: inherit;
+    font-size: 13.5px; color: var(--muted); cursor: pointer; }
+  .fav:hover { border-color: var(--star); color: var(--star); }
+  .fav.on { background: #fdf3e1; border-color: var(--star); color: var(--star); }
+  .summary { margin: 0; font-size: 14.5px; }
+  .kv { margin: 0; font-size: 14px; }
+  .kv b { color: var(--muted); font-weight: 500; margin-right: 6px; font-size: 13px; }
+  .foot { display: flex; gap: 14px; align-items: center; margin-top: auto; padding-top: 6px; font-size: 13.5px; }
+  .hide { display: none; }
+  .hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>物理仿真与物理 AI · 探索简报</h1>
+  <div class="sub" id="sub"></div>
+  <div class="filters"><div class="inner">
+    <div class="row"><label>主题</label><span id="f-topic"></span></div>
+    <div class="row"><label>行业</label><span id="f-ind"></span></div>
+    <div class="row"><label>类型</label><span id="f-type"></span>
+      <label id="f-rel-label" style="min-width:auto;margin-left:8px">相关度</label>
+      <select id="f-rel"><option value="4">4 星及以上</option><option value="5">仅 5 星</option></select>
+      <span class="chip" id="f-fav" title="只显示已收藏的卡片">★ 只看收藏</span>
+      <input type="search" id="f-q" placeholder="搜索标题、机构、概要">
+      <span class="clear" id="f-clear">清除筛选</span>
+    </div>
+  </div></div>
+</header>
+<main id="main"></main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.DIGEST || { generated: "", runs: [], items: [] };
+  const FAV_KEY = "physics-digest-favs";
+  // 发布版的数据不带相关度和场景字段（见 publish.sh），页面据此隐藏相关度筛选。
+  const PUBLIC = !D.items.some(i => "relevance" in i);
+  const state = { topic: new Set(), ind: new Set(), type: new Set(), rel: PUBLIC ? 0 : 4, q: "", favOnly: false,
+    favs: new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")) };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+
+  function counter(key) {
+    const m = new Map();
+    D.items.forEach(i => (i[key] || []).forEach(v => m.set(v, (m.get(v) || 0) + 1)));
+    return [...m].sort((a, b) => b[1] - a[1]);
+  }
+
+  function chipRow(el, key, bucket) {
+    el.innerHTML = counter(key).map(([v, n]) =>
+      `<span class="chip" data-b="${bucket}" data-v="${esc(v)}">${esc(v)}<span class="n">${n}</span></span>`).join("");
+  }
+
+  function matches(i) {
+    const text = [i.title, i.org, i.summary, i.method, i.scenario].join(" ").toLowerCase();
+    return (!state.topic.size || (i.topics || []).some(t => state.topic.has(t)))
+      && (!state.ind.size || (i.industries || []).some(t => state.ind.has(t)))
+      && (!state.type.size || state.type.has(i.type))
+      && (i.relevance || 0) >= state.rel
+      && (!state.favOnly || state.favs.has(i.id))
+      && (!state.q || text.includes(state.q));
+  }
+
+  function card(i) {
+    const thumb = i.image_local
+      ? `<a href="${esc(i.url)}" target="_blank" rel="noopener"><img src="${esc(i.image_local)}" alt="" loading="lazy"${i.image_ratio ? ` style="aspect-ratio:${+i.image_ratio}"` : ""}>${PUBLIC ? `<span class="credit">图源：原论文</span>` : ""}</a>`
+      : "";
+    const tags = (i.topics || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")
+      + (i.industries || []).map(t => `<span class="tag ind">${esc(t)}</span>`).join("");
+    const kv = (k, v) => v ? `<div class="kv"><b>${k}</b>${esc(v)}</div>` : "";
+    const video = i.video ? `<a href="${esc(i.video)}" target="_blank" rel="noopener">视频</a>` : "";
+    const imgSrc = i.image && !i.image_local ? `<a href="${esc(i.image)}" target="_blank" rel="noopener">原图</a>` : "";
+    const on = state.favs.has(i.id);
+    return `<article class="card">
+      <div class="thumb">${thumb}</div>
+      <div class="body">
+        <a class="title" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+        <div class="meta"><span>${esc(i.org || "")}</span><span>${esc(i.date || "日期未知")}</span>
+          <span class="badge">${esc(i.type)}</span>${i.status ? `<span class="badge">${esc(i.status)}</span>` : ""}</div>
+        <div class="tags">${tags}</div>
+        ${"relevance" in i ? `<div class="rel"><span class="stars">${stars(i.relevance || 0)}</span><span class="note">${esc(i.relevance_note)}</span></div>` : ""}
+        <p class="summary">${esc(i.summary)}</p>
+        ${kv("方法", i.method)}${kv("场景", i.scenario)}
+        <div class="foot"><button class="fav${on ? " on" : ""}" data-id="${esc(i.id)}">${on ? "★ 已收藏" : "☆ 收藏"}</button>
+          <a href="${esc(i.url)}" target="_blank" rel="noopener">原始链接</a>${video}${imgSrc}</div>
+      </div></article>`;
+  }
+
+  // 估算卡片高度（像素），用于按行分配到最矮的列；w 为列宽。
+  function estimate(i, w) {
+    const imgH = i.image_ratio ? Math.min(w / +i.image_ratio, 460) : 0;
+    const chars = (i.summary || "").length + (i.method || "").length + (i.scenario || "").length;
+    return imgH + 170 + Math.ceil(chars / Math.max(20, w / 15.5)) * 16 + (i.method ? 28 : 0) + (i.scenario ? 28 : 0);
+  }
+
+  // 按行布局：列表已按日期排好，每 n 条组成一横排，分给当前最矮的 n 个列，
+  // 这样同一横排的发布日期相近，往下翻越来越早。
+  function layout(list) {
+    const grid = document.getElementById("grid");
+    const W = grid.clientWidth || 1200;
+    const n = W > 1240 ? 3 : W > 820 ? 2 : 1;
+    const cols = [], heights = new Array(n).fill(0);
+    for (let k = 0; k < n; k++) {
+      const c = document.createElement("div");
+      c.className = "col";
+      grid.appendChild(c);
+      cols.push(c);
+    }
+    const w = (W - 18 * (n - 1)) / n - 38;
+    for (let r = 0; r < list.length; r += n) {
+      const row = list.slice(r, r + n);
+      const targets = [...Array(n).keys()].sort((a, b) => heights[a] - heights[b]);
+      row.forEach((item, j) => {
+        const c = cols[targets[j]];
+        c.insertAdjacentHTML("beforeend", card(item));
+        heights[targets[j]] += estimate(item, w);
+      });
+    }
+  }
+
+  function updateSub() {
+    const low = PUBLIC ? 0 : D.items.filter(i => (i.relevance || 0) < state.rel).length;
+    document.getElementById("sub").textContent = PUBLIC
+      ? `共 ${D.items.length} 条 · 已收藏 ${state.favs.size} 条 · 按发布日期倒序，原始页面在新标签页打开`
+        + ` · 条目由 AI 自动检索整理，摘要以原始页面为准，配图出自原论文`
+      : `显示 ${state.favOnly ? "已收藏的 " : ""}${state.rel} 星以上条目，共 ${D.items.length - low} 条 · 另有 ${low} 条低于 ${state.rel} 星未显示`
+        + ` · 已收藏 ${state.favs.size} 条 · 按发布日期倒序，原始页面在新标签页打开`;
+  }
+
+  function render() {
+    // 一条按发布日期倒序的信息流；日期未知的排在最后，同日期按相关度排。
+    const list = D.items.filter(matches).sort((a, b) =>
+      (a.date || "0000") < (b.date || "0000") ? 1 : (a.date || "0000") > (b.date || "0000") ? -1 : (b.relevance || 0) - (a.relevance || 0));
+    const lastRun = D.runs[D.runs.length - 1];
+    const empty = lastRun && lastRun.note && !lastRun.count ? `<p class="empty">${esc(lastRun.note)}</p>` : "";
+    const main = document.getElementById("main");
+    main.innerHTML = empty + (list.length ? `<div class="grid" id="grid"></div>`
+      : `<p class="hint">${state.favOnly ? "没有已收藏的卡片符合当前筛选条件。" : "没有符合筛选条件的条目。"}</p>`);
+    if (list.length) layout(list);
+    updateSub();
+  }
+
+  function bind() {
+    chipRow(document.getElementById("f-topic"), "topics", "topic");
+    chipRow(document.getElementById("f-ind"), "industries", "ind");
+    document.getElementById("f-type").innerHTML = [...new Set(D.items.map(i => i.type))].filter(Boolean)
+      .map(v => `<span class="chip" data-b="type" data-v="${esc(v)}">${esc(v)}</span>`).join("");
+    document.querySelectorAll(".chip[data-b]").forEach(c => c.addEventListener("click", () => {
+      c.classList.toggle("on");
+      const v = c.dataset.v, b = c.dataset.b;
+      state[b].has(v) ? state[b].delete(v) : state[b].add(v);
+      render();
+    }));
+    const favChip = document.getElementById("f-fav");
+    favChip.addEventListener("click", () => {
+      state.favOnly = !state.favOnly;
+      favChip.classList.toggle("on", state.favOnly);
+      render();
+    });
+    // 收藏状态存在浏览器本地（localStorage），按条目 id 记录。
+    document.getElementById("main").addEventListener("click", e => {
+      const b = e.target.closest(".fav");
+      if (!b) return;
+      const id = b.dataset.id;
+      state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
+      localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs]));
+      if (state.favOnly) render(); else {
+        b.classList.toggle("on", state.favs.has(id));
+        b.textContent = state.favs.has(id) ? "★ 已收藏" : "☆ 收藏";
+        updateSub();
+      }
+    });
+    document.getElementById("f-rel").addEventListener("change", e => { state.rel = +e.target.value; render(); });
+    if (PUBLIC) {
+      document.getElementById("f-rel").style.display = "none";
+      document.getElementById("f-rel-label").style.display = "none";
+    }
+    document.getElementById("f-q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+    document.getElementById("f-clear").addEventListener("click", () => {
+      state.topic.clear(); state.ind.clear(); state.type.clear(); state.rel = PUBLIC ? 0 : 4; state.q = ""; state.favOnly = false;
+      document.getElementById("f-q").value = ""; document.getElementById("f-rel").value = "4";
+      document.getElementById("f-fav").classList.remove("on");
+      document.querySelectorAll(".chip[data-b].on").forEach(c => c.classList.remove("on"));
+      render();
+    });
+  }
+
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>
