@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaizhe Wang's Homepage</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #222;
+      background: #fff;
+    }
+
+    a { color: #2b6cb0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== 顶部导航栏 ===== */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0 24px;
+    }
+    nav .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    nav .site-title {
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul a { color: #555; font-size: 15px; }
+    nav ul a:hover { color: #2b6cb0; text-decoration: none; }
+    nav ul a.active { color: #2b6cb0; }
+
+    /* ===== 主体 ===== */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* 简介区：头像 + 基本信息 */
+    .profile {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .profile img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .profile-info h1 {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+    .profile-info p { color: #444; }
+    .profile-info .links {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    .profile-info .links a { margin-right: 16px; }
+
+    section { margin-top: 40px; }
+    section h2 {
+      font-size: 22px;
+      border-bottom: 2px solid #e5e5e5;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    section p { margin-bottom: 10px; }
+
+    /* 关键词标签 */
+    .keywords { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .keywords li {
+      background: #f0f4f8;
+      color: #2b6cb0;
+      border-radius: 14px;
+      padding: 3px 12px;
+      font-size: 14px;
+    }
+
+    /* News 列表 */
+    .news { list-style: none; }
+    .news li { margin-bottom: 8px; }
+    .news .date { color: #888; font-family: monospace; margin-right: 8px; }
+
+    /* 论文/经历条目 */
+    .item { margin-bottom: 18px; }
+    .item .title { font-weight: bold; }
+    .item .meta { color: #555; font-size: 15px; }
+    .item .note { color: #777; font-size: 15px; font-style: italic; }
+
+    /* 经历时间轴 */
+    .exp { list-style: none; }
+    .exp li { margin-bottom: 14px; }
+    .exp .years { color: #888; font-family: monospace; margin-right: 8px; }
+
+    /* 页脚 */
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 20px 24px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* 手机适配 */
+    @media (max-width: 640px) {
+      .profile { flex-direction: column; }
+      nav .nav-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="site-title">Kaizhe Wang's Homepage</span>
+    <ul>
+      <li><a href="../">中文主页</a></li>
+      <li><a href="./" class="active">English Homepage</a></li>
+      <li><a href="../physics-digest/">physics-digest</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== Profile ===== -->
+  <div class="profile">
+    <img src="../assets/avatar.jpg" alt="Kaizhe Wang" onerror="this.style.display='none'">
+    <div class="profile-info">
+      <h1>Kaizhe Wang</h1>
+      <p>Algorithm Engineer, SANY Group Co., Ltd.</p>
+      <p>Ph.D. in Physics, New York University, USA</p>
+      <div class="links">
+        <a href="https://github.com/KaizheW" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== About me ===== -->
+  <section id="about">
+    <h2>About me</h2>
+    <p>I am Kaizhe Wang, currently an Algorithm Engineer at SANY Group Co., Ltd., where I work on physics simulation and physics-related AI algorithms. Previously, I worked at the 2012 Labs of Huawei Technologies Co., Ltd. I received my Ph.D. in Physics from New York University in 2022 and my B.S. in Physics from Shanghai Jiao Tong University in 2017.</p>
+    <p>My research spans structural mechanics, multibody dynamics, and fluid mechanics. I am dedicated to bringing real physics into the simulated world, and to turning state-of-the-art simulation, AI, optimization, and control algorithms into engineering solutions.</p>
+  </section>
+
+  <!-- ===== Research ===== -->
+  <section id="research">
+    <h2>Research</h2>
+    <p>My research is centered on computational mechanics and physics simulation, including multibody dynamics (MBD), the finite element method (FEM), computational fluid dynamics (CFD), fluid–structure interaction (FSI), and other advanced simulation algorithms.</p>
+    <h2 style="margin-top:24px; font-size:18px;">Keywords</h2>
+    <ul class="keywords">
+      <li>Finite Element Method (FEM/FEA)</li>
+      <li>Computational Fluid Dynamics (CFD)</li>
+      <li>Fluid–Structure Interaction (FSI)</li>
+      <li>Multibody Dynamics (MBD)</li>
+      <li>Structural Mechanics</li>
+      <li>Numerical Solvers</li>
+    </ul>
+  </section>
+
+  <!-- ===== Publications ===== -->
+  <section id="publications">
+
+    <h2>Publications</h2>
+
+    <div class="item">
+      <div class="title">Centrifugal Flows Drive Reverse Rotation of Feynman's Sprinkler</div>
+      <div class="meta">Kaizhe Wang, Brennan Sprinkle, Mingxuan Zuo &amp; Leif Ristroph</div>
+      <div class="note"><em>Physical Review Letters</em>, 132(4), 044003. <a href="https://doi.org/10.1103/PhysRevLett.132.044003" target="_blank">https://doi.org/10.1103/PhysRevLett.132.044003</a></div>
+    </div>
+
+    <div class="item">
+      <div class="title">Persistent corotation of the large-scale flow of thermal convection and an immersed free body</div>
+      <div class="meta">Kaizhe Wang &amp; Jun Zhang</div>
+      <div class="note"><em>Proceedings of the National Academy of Sciences</em>, 120(21), e2217705120. <a href="https://doi.org/10.1073/pnas.2217705120" target="_blank">https://doi.org/10.1073/pnas.2217705120</a></div>
+    </div>
+
+    <div class="item">
+      <div class="title">Open capillary siphons</div>
+      <div class="meta">Kaizhe Wang, Pejman Sanaei, Jun Zhang &amp; Leif Ristroph</div>
+      <div class="note"><em>Journal of Fluid Mechanics</em>, 932, R1. <a href="https://doi.org/10.1017/jfm.2021.1056" target="_blank">https://doi.org/10.1017/jfm.2021.1056</a></div>
+    </div>
+
+    <div class="item">
+      <div class="title">Enhanced heat transport in thermal convection with suspensions of rod-like expandable particles</div>
+      <div class="meta">Shi-Yuan Hu, Kai-Zhe Wang, Lai-Bing Jia, Jin-Qiang Zhong &amp; Jun Zhang</div>
+      <div class="note"><em>Journal of Fluid Mechanics</em>, 928, R1. <a href="https://doi.org/10.1017/jfm.2021.809" target="_blank">https://doi.org/10.1017/jfm.2021.809</a></div>
+    </div>
+
+  </section>
+
+  <!-- ===== Experience ===== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="exp">
+      <li><span class="years">2026.10–Present</span>Algorithm Engineer, SANY Group Co., Ltd.</li>
+      <li><span class="years">2022.12–2026.10</span>Algorithm Engineer, Huawei Technologies Co., Ltd.</li>
+      <li><span class="years">2017.09–2022.12</span>Ph.D. in Physics, New York University</li>
+      <li><span class="years">2013.08–2017.06</span>B.S. in Physics, Shanghai Jiao Tong University</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Kaizhe Wang &middot; Powered by GitHub Pages
+</footer>
+
+</body>
+</html>
